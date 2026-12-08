@@ -4,7 +4,11 @@ import { getCurrentWeather, weatherCreator } from "../tools";
 async function weatherActions (cityName) {
     const currentLanguage =  refs.lenguageSwitcher.value;
 
-    const resultData = await getCurrentWeather(cityName, currentLanguage);
+    const apiLanguage = currentLanguage === 'eng' ? 'en' : currentLanguage;
+    const resultData = await getCurrentWeather(cityName, apiLanguage);
+    if (refs.lenguageSwitcher.value !== currentLanguage) {
+        return;
+    }
     weatherCreator(resultData);
     localStorage.setItem("currentCity", JSON.stringify(resultData));
 }

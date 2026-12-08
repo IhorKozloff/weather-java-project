@@ -59,7 +59,7 @@ export function weatherCreator (data) {
     refs.currentWeatherOutletEl.innerHTML = `
         <div class="current-weather-summary">
             <p class="current-weather-city">${data.name}</p>
-            <span class="current-weather-summary-date">${moment(Date.now()).locale("ru").format('L').split("/").join(".")}</span>
+            <span class="current-weather-summary-date">${moment().locale(document.documentElement.lang).format('L')}</span>
             <div class="current-weather-condition-icon ${weatherIconClass}" aria-hidden="true"></div>
             <p class="current-weather-summary-temperature">${Math.round(data.main.temp)}<span>&deg;</span></p>
             <p class="current-weather-summary-description">${description}</p>
