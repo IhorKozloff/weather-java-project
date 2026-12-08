@@ -1,15 +1,23 @@
 import { refs } from '../constants';
 
-export function onBurgerOpenBtn () {
-    refs.burgerMenuOpenBtnEl.classList.add('hidden');
-    refs.burgerMenuOverlayBtn.classList.remove('hidden');
-    refs.burgerMenuEl.classList.add('active');
-    
-    
-};
+function setMenuOpen(isOpen) {
+    refs.burgerMenuOpenBtnEl.setAttribute('aria-expanded', String(isOpen));
+    refs.burgerMenuEl.toggleAttribute('inert', !isOpen);
+}
 
-export function onBurgerCloseBtn () {
-    refs.burgerMenuEl.classList.remove('active');
-    refs.burgerMenuOpenBtnEl.classList.remove('hidden');
-    refs.burgerMenuOverlayBtn.classList.add('hidden');
-};
+export function onBurgerMenuToggle() {
+    setMenuOpen(refs.burgerMenuEl.hasAttribute('inert'));
+}
+
+export function onBurgerMenuOutsideClick(event) {
+    if (!refs.burgerMenuEl.hasAttribute('inert') && !refs.burgerMenuWrapperEl.contains(event.target)) {
+        setMenuOpen(false);
+    }
+}
+
+export function onBurgerMenuEscape(event) {
+    if (event.key === 'Escape' && !refs.burgerMenuEl.hasAttribute('inert')) {
+        setMenuOpen(false);
+        refs.burgerMenuOpenBtnEl.focus();
+    }
+}

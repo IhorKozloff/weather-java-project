@@ -10,11 +10,10 @@ export const refs = {
 
 
     burgerMenuEl: document.querySelector('.modal-menu-wrapper'),
-    burgerMenuOverlayBtn: document.querySelector('.modal-menu-changer-overlay'),
+    burgerMenuWrapperEl: document.querySelector('.burger-menu-wrapper'),
     burgerMenuOpenBtnEl: document.querySelector('.burger-menu-btn'),
-    burgerMenuCloseBtnEl: document.querySelector('.modal-menu-close-btn'),
+    burgerMenuLabelEl: document.querySelector('.burger-menu-label'),
 
-    seasonThemeFormEl: document.querySelector('.theme-form'),
     seasonThemeLabel: document.querySelectorAll('.modal-menu-items-tittle'),
     seasonThemeListEl: document.querySelector('#season-theme-switcher'),
     seasonThemeOptionsEl: document.querySelectorAll('.season-theme-options-item'),

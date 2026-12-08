@@ -8,13 +8,8 @@ function classListSwitcher (elementId, addedClasses) {
 
 function activeThemeButtonSetter (data) {
     refs.seasonThemeOptionsEl.forEach(item => {
-        item.classList.remove('active');
-    })
-    refs.seasonThemeOptionsEl.forEach(item => {
-        if (item.dataset.value === data) {
-            item.classList.add('active');
-        }
-    })
+        item.setAttribute('aria-pressed', String(item.dataset.value === data));
+    });
 }
 
 export function seasonThemeSwitcher () {

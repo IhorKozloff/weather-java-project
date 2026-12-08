@@ -14,31 +14,108 @@ nav {
 }
 .burger-menu-wrapper {
     position: relative;
+    align-self: flex-start;
+    flex: 0 0 auto;
 }
 
-
 .burger-menu-btn {
-    position: relative;
-    background:none;
-    width: 31px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     height: 36px;
-    border: none;
+    padding: 0 10px;
+    border: 1px solid rgba(184, 221, 244, 0.4);
+    border-radius: 10px;
+    background-color: #132638;
+    color: #edf6fd;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 220ms ease;
 
-    &:active {
-        transform: scale(0.9);
+    &:hover,
+    &[aria-expanded='true'] {
+        background-color: #20394c;
     }
-    
-    &.hidden {
-        opacity: 0;
-        pointer-events: none;
+}
+
+.burger-menu-icon {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+}
+
+.burger-menu-icon-close,
+.burger-menu-btn[aria-expanded='true'] .burger-menu-icon-open {
+    display: none;
+}
+
+.burger-menu-btn[aria-expanded='true'] .burger-menu-icon-close {
+    display: block;
+}
+
+@media (max-width: 1160px) {
+    .header-container {
+        box-sizing: border-box;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding-inline: 16px;
+
+        > .logo-wrapper {
+            margin-right: auto;
+        }
+
+        > .language-menu,
+        > nav {
+            margin-right: 0;
+        }
+
+        > nav {
+            order: 1;
+            flex: 0 0 100%;
+        }
+
+        .link-list {
+            width: auto;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+        }
     }
- }
- .burger-menu-icon {
-    position: absolute;
-    top: 5;
-    left: -2;
- }
- 
+}
+
+@media (max-width: 380px) {
+    .header-container {
+        column-gap: 8px;
+
+        > .logo-wrapper {
+            width: 116px;
+            min-width: 0;
+        }
+
+        .logo-icon {
+            max-width: 100%;
+        }
+
+        > .language-menu {
+            width: 56px;
+        }
+
+        .language-interface {
+            width: auto;
+        }
+
+        > .burger-menu-wrapper {
+            margin-inline-start: auto;
+        }
+    }
+}
+
 
 .header__summer-time {
     background-repeat: no-repeat;

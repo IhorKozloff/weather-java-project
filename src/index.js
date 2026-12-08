@@ -5,8 +5,9 @@ import {
     onCloseOverlayEscBtn,
     onSearchFormSubmit,
     onSeasonThemeListClick,
-    onBurgerOpenBtn,
-    onBurgerCloseBtn,
+    onBurgerMenuToggle,
+    onBurgerMenuOutsideClick,
+    onBurgerMenuEscape,
     onInformBtnClick,
     onLanguageSwitcherChange,
     LanguageSwitcher,
@@ -47,8 +48,9 @@ async function onStart () {
 
 
 refs.seasonThemeListEl.addEventListener('click', onSeasonThemeListClick)
-refs.burgerMenuOpenBtnEl.addEventListener('click', onBurgerOpenBtn);
-refs.burgerMenuCloseBtnEl.addEventListener('click', onBurgerCloseBtn);
+refs.burgerMenuOpenBtnEl.addEventListener('click', onBurgerMenuToggle);
+document.addEventListener('click', onBurgerMenuOutsideClick);
+document.addEventListener('keydown', onBurgerMenuEscape);
 refs.weatherFormEl.addEventListener('submit', onSearchFormSubmit);
 refs.cityChangerBtnEl.addEventListener('click', onCityChangerClick);
 refs.footerInformBtn.addEventListener('click', onInformBtnClick);

@@ -12,10 +12,10 @@ export async function onSearchFormSubmit (event) {
 };
 
 export function onSeasonThemeListClick (event) {
-    if (event.target.nodeName !== "LI") {
+    const option = event.target.closest('.season-theme-options-item');
+    if (!option) {
         return;
     }
-    const currentWeatherVaue = event.target.dataset.value;
-    localStorage.setItem("userTheme", currentWeatherVaue);
+    localStorage.setItem("userTheme", option.dataset.value);
     seasonThemeSwitcher();
 };

@@ -1,29 +1,28 @@
-@import '../../utils/constants';
+.phone-bar-wrapper {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(184, 221, 244, 0.16);
+}
 
 .phone-bar {
-    position: relative;
-}
-.phone-bar-btn {
-    @include dfcc;
-    width: 32px;
-    height: 28px;
-    border: 0.5px solid $primaryColorDark;
-    border-radius: 10px;
-    background-color: $whiteColor;
-    position: absolute;
-    &:active {
-        transform: scale(0.9);
-    }
-}
-.phone-bar-number {
     display: flex;
-    padding-left: 40px;
     align-items: center;
-    height: 28px;
-    font-size: 12px;
-    line-height: 121.4%;
-    letter-spacing: 0.02em;
-    color: #000749;
-    background-color: $whiteColor;
+    gap: 10px;
+    padding: 11px 12px;
     border-radius: 10px;
+    background-color: #203b50;
+    color: #edf6fd;
+    font-size: 14px;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background-color 220ms ease;
+
+    &:hover {
+        background-color: #2b4b63;
+    }
+
+    svg {
+        flex: none;
+        color: #acd5ee;
+    }
 }

@@ -9,6 +9,13 @@ function modalMenuMiltiLang (lengData) {
     
     refs.seasonThemeLabel[0].textContent = currentLengContent.tittles[0]
     refs.seasonThemeLabel[1].textContent = currentLengContent.tittles[1]
+    refs.burgerMenuOpenBtnEl.setAttribute('aria-label', currentLengContent.buttonLabel);
+    if (refs.burgerMenuLabelEl) {
+        refs.burgerMenuLabelEl.textContent = currentLengContent.buttonLabel;
+    }
+    refs.seasonThemeOptionsEl.forEach(option => {
+        option.setAttribute('aria-label', currentLengContent.seasons[option.dataset.value]);
+    });
 
 }
 
@@ -26,7 +33,11 @@ function lengOptionsSelector (data) {
 
 export function LanguageSwitcher () {
 
-    const language = localStorage.getItem("userLanguage");
+    const savedLanguage = localStorage.getItem("userLanguage");
+    const language = modalMenuTittles.some(item => item.name === savedLanguage) ? savedLanguage : 'ua';
+    if (language !== savedLanguage) {
+        localStorage.setItem("userLanguage", language);
+    }
 
     lengOptionsSelector(language);
     modalMenuMiltiLang(language);
