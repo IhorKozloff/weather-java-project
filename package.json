@@ -4,8 +4,8 @@
   "description": "",
   "homepage": "https://IhorKozloff.github.io/weather-java-project",
   "scripts": {
-    "start": "parcel src/*.html",
-    "build": "parcel build src/*.html --public-url /weather-java-project/"
+    "start": "parcel src/*.html --dist-dir .parcel-cache/dev-dist",
+    "build": "parcel build src/*.html --public-url ./"
   },
   "repository": {
     "type": "git",
