@@ -97,6 +97,17 @@ function localizeSettings({ tittles, buttonLabel, seasons }) {
     });
 }
 
+export function updateActiveHeaderLink() {
+    const target = window.location.hash || '#current-weather';
+    refs.headerSectionEl.querySelectorAll('.header-nav .item-link').forEach(link => {
+        if (link.hash === target) {
+            link.setAttribute('aria-current', 'location');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
+}
+
 export function LanguageSwitcher() {
     const savedLanguage = localStorage.getItem('userLanguage');
     const menu = modalMenuTittles.find(item => item.name === savedLanguage) || modalMenuTittles[0];
@@ -121,6 +132,7 @@ export function LanguageSwitcher() {
     refs.navigationEl.forEach(nav => {
         nav.innerHTML = navBarMurkUp[language];
     });
+    updateActiveHeaderLink();
     refs.heroTittlePanel.innerHTML = `
         <h1 class="hero-tittle">${text.heroTitle}</h1>
         <p class="hero-about">${text.heroText}</p>

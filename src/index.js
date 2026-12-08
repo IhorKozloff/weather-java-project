@@ -8,6 +8,7 @@ import {
     initHeaderMenus,
     onInformBtnClick,
     LanguageSwitcher,
+    updateActiveHeaderLink,
     getWeather,
     seasonThemeSwitcher
 } from './js/tools';
@@ -46,6 +47,7 @@ async function onStart () {
 
 refs.seasonThemeListEl.addEventListener('click', onSeasonThemeListClick)
 initHeaderMenus();
+window.addEventListener('hashchange', updateActiveHeaderLink);
 refs.weatherFormEl.addEventListener('submit', onSearchFormSubmit);
 refs.cityChangerBtnEl.addEventListener('click', onCityChangerClick);
 refs.footerInformBtn.addEventListener('click', onInformBtnClick);

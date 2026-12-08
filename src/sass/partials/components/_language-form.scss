@@ -1,45 +1,10 @@
 .language-menu {
     position: relative;
-    flex: 0 0 auto;
-    margin-right: 58px;
     color: #e1edf5;
 }
 
-.language-trigger {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-width: 121px;
-    height: 36px;
-    padding: 0 10px;
-    border: 1px solid rgba(184, 221, 244, 0.4);
-    border-radius: 10px;
-    background-color: #132638;
-    color: inherit;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1;
-    transition: background-color 220ms ease;
-
-    &:hover,
-    &[aria-expanded='true'] {
-        background-color: #20394c;
-    }
-
-    svg {
-        flex: none;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.5;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
-
-    &[aria-expanded='true'] .language-chevron {
-        transform: rotate(180deg);
-    }
+.language-trigger[aria-expanded='true'] .language-chevron {
+    transform: rotate(180deg);
 }
 
 .language-current-code {
@@ -133,27 +98,6 @@
 .language-option:focus-visible {
     outline: 2px solid #a9d9f8;
     outline-offset: -2px;
-}
-
-@media (max-width: 1160px) {
-    .language-trigger {
-        min-width: 0;
-    }
-}
-
-@media (max-width: 380px) {
-    .language-trigger {
-        gap: 4px;
-        padding-inline: 6px;
-    }
-
-    .language-globe {
-        width: 16px;
-    }
-
-    .language-options {
-        right: -8px;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
