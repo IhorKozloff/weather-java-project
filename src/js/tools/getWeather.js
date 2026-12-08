@@ -1,12 +1,11 @@
-import { refs } from "../constants";
 import { getCurrentWeather, weatherCreator } from "../tools";
 
 async function weatherActions (cityName) {
-    const currentLanguage =  refs.lenguageSwitcher.value;
+    const currentLanguage = localStorage.getItem('userLanguage');
 
     const apiLanguage = currentLanguage === 'eng' ? 'en' : currentLanguage;
     const resultData = await getCurrentWeather(cityName, apiLanguage);
-    if (refs.lenguageSwitcher.value !== currentLanguage) {
+    if (localStorage.getItem('userLanguage') !== currentLanguage) {
         return;
     }
     weatherCreator(resultData);

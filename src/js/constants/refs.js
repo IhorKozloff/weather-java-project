@@ -29,7 +29,11 @@ export const refs = {
     secondaryInformText: document.querySelector('.secondary-text-wrapper'),
 
 
-    lenguageSwitcher: document.querySelector('.language-interface'),
+    languageMenuEl: document.querySelector('.language-menu'),
+    languageTriggerEl: document.querySelector('.language-trigger'),
+    languageOptionsEl: document.querySelector('.language-options'),
+    languageOptionEls: document.querySelectorAll('.language-option'),
+    languageCurrentCodeEl: document.querySelector('.language-current-code'),
 
     navigationEl: document.querySelectorAll('nav'),
     menuSeasonsSwitcher: document.querySelector('.season-theme-switcher-wrapper'),

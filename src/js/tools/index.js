@@ -1,5 +1,5 @@
 export * from './API';
-export * from './burgerMenuFunc';
+export * from './headerMenus';
 export * from './getWeather';
 export * from './iconGenerator';
 export * from './onCityChangerClick';

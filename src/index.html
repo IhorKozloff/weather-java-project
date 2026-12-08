@@ -23,13 +23,34 @@
             </ul>
           </nav>
           <div class="language-menu">
-              <select id="language-theme-switcher" name="language-interface" class="language-interface" aria-label="Мова">
-                <option value="ua">UA</option>
-                <option value="eng">ENG</option>
-                <option value="de">DE</option>
-                <option value="fr">FR</option>
-                <option value="it">IT</option>
-            </select>
+            <button class="language-trigger" type="button" aria-label="Мова: Українська" aria-expanded="false" aria-controls="header-languages">
+              <svg class="language-globe" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <ellipse cx="12" cy="12" rx="4" ry="9" />
+                <path d="M3 12h18" />
+              </svg>
+              <span class="language-current-code">UA</span>
+              <svg class="language-chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m4 6 4 4 4-4" />
+              </svg>
+            </button>
+            <ul class="language-options" id="header-languages" inert>
+              <li><button class="language-option" type="button" data-language="ua" aria-pressed="true">
+                <span class="language-code" aria-hidden="true">UA</span><span class="language-name" lang="uk">Українська</span>
+              </button></li>
+              <li><button class="language-option" type="button" data-language="eng" aria-pressed="false">
+                <span class="language-code" aria-hidden="true">EN</span><span class="language-name" lang="en">English</span>
+              </button></li>
+              <li><button class="language-option" type="button" data-language="de" aria-pressed="false">
+                <span class="language-code" aria-hidden="true">DE</span><span class="language-name" lang="de">Deutsch</span>
+              </button></li>
+              <li><button class="language-option" type="button" data-language="fr" aria-pressed="false">
+                <span class="language-code" aria-hidden="true">FR</span><span class="language-name" lang="fr">Français</span>
+              </button></li>
+              <li><button class="language-option" type="button" data-language="it" aria-pressed="false">
+                <span class="language-code" aria-hidden="true">IT</span><span class="language-name" lang="it">Italiano</span>
+              </button></li>
+            </ul>
           </div>
 
 

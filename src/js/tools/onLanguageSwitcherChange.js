@@ -107,8 +107,15 @@ export function LanguageSwitcher() {
 
     const text = pageTranslations[language];
     document.documentElement.lang = text.locale;
-    refs.lenguageSwitcher.value = language;
-    refs.lenguageSwitcher.setAttribute('aria-label', text.languageLabel);
+    refs.languageOptionEls.forEach(option => {
+        const selected = option.dataset.language === language;
+        option.setAttribute('aria-pressed', String(selected));
+        if (selected) {
+            refs.languageCurrentCodeEl.textContent = option.querySelector('.language-code').textContent;
+            const languageName = option.querySelector('.language-name').textContent;
+            refs.languageTriggerEl.setAttribute('aria-label', `${text.languageLabel}: ${languageName}`);
+        }
+    });
     localizeSettings(menu);
 
     refs.navigationEl.forEach(nav => {
@@ -139,8 +146,11 @@ export function LanguageSwitcher() {
     refs.weatherFormEl.querySelector('.form-tips').textContent = searchTip;
 }
 
-export function onLanguageSwitcherChange(event) {
-    localStorage.setItem('userLanguage', event.target.value);
+export function onLanguageSwitcherChange(language) {
+    if (localStorage.getItem('userLanguage') === language) {
+        return;
+    }
+    localStorage.setItem('userLanguage', language);
     LanguageSwitcher();
     getWeather();
 }
