@@ -843,10 +843,6 @@ h2 span {
   opacity: 0.7;
 }
 
-.background-no-icon {
-  background-color: aqua;
-}
-
 .background-sun-behind-cloud {
   background-image: url("/src/img/description-icons/svg_sun-behind-cloud.svg");
   background-size: 240px 178px;
@@ -870,6 +866,21 @@ h2 span {
 .background-hevy-rain {
   background-image: url("/src/img/description-icons/svg_heavy-rain.svg");
   background-size: 240px 230px;
+}
+
+.background-thunderstorm {
+  background-image: url("/src/img/description-icons/svg_thunderstorm.svg");
+  background-size: 240px 160px;
+}
+
+.background-snow {
+  background-image: url("/src/img/description-icons/svg_snow.svg");
+  background-size: 240px 160px;
+}
+
+.background-mist {
+  background-image: url("/src/img/description-icons/svg_mist.svg");
+  background-size: 240px 160px;
 }
 
 .current-weather-section {

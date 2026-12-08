@@ -27,13 +27,14 @@ function weatherCard({ name, inch }, value, iconPath) {
 
 export function weatherCreator (data) {
     
-    const description = data.weather[0].description
+    const { id, description } = data.weather[0];
+    const weatherIconClass = iconGenerator(id);
     
     const { components: { wind, visibility, pressure, humidity, cloudiness, tMinMax} } = weatherTemplateDataCreator();
 
     refs.heroWeatherOutletEl.innerHTML = `
 
-        <div class="current-weather-preview-content-wrapper ${iconGenerator(description)}">
+        <div class="current-weather-preview-content-wrapper ${weatherIconClass}">
 
             <div class="city-name-wrapper"">
                 <p class="city-name">${data.name}</p>
@@ -59,7 +60,7 @@ export function weatherCreator (data) {
         <div class="current-weather-summary">
             <p class="current-weather-city">${data.name}</p>
             <span class="current-weather-summary-date">${moment(Date.now()).locale("ru").format('L').split("/").join(".")}</span>
-            <div class="current-weather-condition-icon ${iconGenerator(description)}" aria-hidden="true"></div>
+            <div class="current-weather-condition-icon ${weatherIconClass}" aria-hidden="true"></div>
             <p class="current-weather-summary-temperature">${Math.round(data.main.temp)}<span>&deg;</span></p>
             <p class="current-weather-summary-description">${description}</p>
         </div>
