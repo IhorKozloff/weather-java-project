@@ -38,6 +38,9 @@ export const refs = {
     navigationEl: document.querySelectorAll('nav'),
     menuSeasonsSwitcher: document.querySelector('.season-theme-switcher-wrapper'),
     heroTittlePanel: document.querySelector('.hero-tittle-panel-wrapper'),
+    aboutTextEls: document.querySelectorAll('.about-text-wrapper .about-text'),
+    footerTextEl: document.querySelector('.footer-text-wrapper > .footer-text'),
+    footerDetailsEl: document.querySelector('#secondary-text'),
     aboutTittleOutletEl: document.querySelector('.about-tittle-outlet'),
     footerTittleOutletEl: document.querySelector('.footer-tittle-aoutlet'),
 

@@ -7,16 +7,8 @@
     "start": "parcel src/*.html --dist-dir .parcel-cache/dev-dist",
     "build": "parcel build src/*.html --public-url ./"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/goitacademy/parcel-project-template.git"
-  },
   "keywords": [],
-  "author": "Alexander Repeta <alexander.repeta@gmail.com>",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/goitacademy/parcel-project-template/issues"
-  },
   "dependencies": {
     "axios": "^0.27.2",
     "modern-normalize": "^1.1.0",

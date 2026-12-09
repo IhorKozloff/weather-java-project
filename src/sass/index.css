@@ -618,6 +618,8 @@ h1 {
 }
 
 .about-container {
+  overflow-wrap: anywhere;
+  width: min(1171px, 100% - 32px);
   flex-direction: column;
 }
 
@@ -630,22 +632,25 @@ h2 span {
 }
 
 .about-content-wrapper {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(16px, 3vw, 31px);
 }
 
 .ppl-image-wrapper {
   border-radius: 20px;
-  height: -webkit-fit-content;
-  height: -moz-fit-content;
-  height: fit-content;
   overflow: hidden;
+}
+.ppl-image-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .about-text-wrapper {
-  width: 570px;
   box-sizing: border-box;
-  margin-top: 119px;
+  margin-top: clamp(32px, 10vw, 119px);
   padding: 31px 26px;
   background: linear-gradient(110.89deg, rgba(121, 222, 244, 0.32) 6.2%, rgba(121, 222, 244, 0.32) 6.21%, rgba(255, 251, 164, 0.32) 25.48%, rgba(255, 251, 164, 0.32) 40.95%, rgba(121, 222, 244, 0.32) 94.08%);
   border-radius: 20px;
@@ -655,7 +660,7 @@ h2 span {
   font-size: 18px;
   line-height: 1.22;
   letter-spacing: 0.02em;
-  text-indent: 50px;
+  text-indent: clamp(16px, 4vw, 50px);
 }
 .about-text:not(:last-child) {
   margin-bottom: 23px;
@@ -689,24 +694,14 @@ h2 span {
   padding: 115px 0 110px 0;
 }
 
-@-webkit-keyframes rotateY {
-  0% {
-    transform: perspective(800px) rotateY(0deg);
+@media (max-width: 767px) {
+  .about-content-wrapper {
+    grid-template-columns: minmax(0, 1fr);
   }
-  25% {
-    transform: perspective(800px) rotateY(-10deg);
-  }
-  50% {
-    transform: perspective(800px) rotateY(0deg);
-  }
-  75% {
-    transform: perspective(800px) rotateY(10deg);
-  }
-  100% {
-    transform: perspective(800px) rotateY(0deg);
+  .about-text-wrapper {
+    margin-top: 0;
   }
 }
-
 @keyframes rotateY {
   0% {
     transform: perspective(800px) rotateY(0deg);
@@ -740,14 +735,10 @@ h2 span {
   background-repeat: no-repeat;
   background-size: 135%;
   background-position: center;
-  -webkit-animation-name: rotateY;
-          animation-name: rotateY;
-  -webkit-animation-duration: 6000ms;
-          animation-duration: 6000ms;
-  -webkit-animation-timing-function: linear;
-          animation-timing-function: linear;
-  -webkit-animation-iteration-count: infinite;
-          animation-iteration-count: infinite;
+  animation-name: rotateY;
+  animation-duration: 6000ms;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }
 
 h2 {
@@ -822,33 +813,39 @@ h2 span {
 }
 
 .footer-container {
-  flex-direction: column;
-  position: relative;
+  width: min(1171px, 100% - 32px);
+  display: grid;
+  grid-template-columns: minmax(0, 834px) minmax(96px, 1fr);
+  align-items: start;
+  gap: clamp(16px, 3vw, 32px);
+  overflow-wrap: anywhere;
 }
 
 .footer-text-wrapper {
-  width: 834px;
+  grid-area: 1/1;
 }
 
 .footer-secondary-inform-btn {
-  position: absolute;
-  right: 70;
-  top: 100;
-  width: 180px;
-  height: 54px;
+  grid-area: 1/2;
+  justify-self: center;
+  width: min(180px, 100%);
+  min-height: 44px;
+  padding: 0;
   background: none;
   border: none;
-  transition: transform 2s ease;
+  transition: transform 1s ease;
 }
 .footer-secondary-inform-btn.rotated {
-  transform: rotateX(180deg) translateY(-130px);
-  transition: transform 1s ease;
+  transform: rotateX(180deg);
+}
+.footer-secondary-inform-btn:focus-visible {
+  outline: 2px solid #A5EFFF;
 }
 
 .secondary-inform-bt-icon {
-  position: absolute;
-  top: 0;
-  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
   fill: #FFF;
 }
 
@@ -865,36 +862,73 @@ h2 span {
   line-height: 1.22;
   letter-spacing: 0.02em;
   color: #FFF;
-  text-indent: 50px;
+  text-indent: clamp(16px, 4vw, 50px);
 }
 
 .secondary-text-wrapper {
-  height: 0;
-  overflow: hidden;
-  position: relative;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 1s ease, visibility 1s;
 }
-.secondary-text-wrapper p {
-  position: absolute;
-  transition: transform 1s ease;
-  transform: translateY(-100%);
+.secondary-text-wrapper > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.secondary-text-wrapper .footer-text {
+  padding-top: 27px;
 }
 .secondary-text-wrapper.active {
-  height: 200px;
-  margin-top: 27px;
-}
-.secondary-text-wrapper.active p {
-  transform: translateY(0);
-  transition: transform 1s ease;
+  grid-template-rows: 1fr;
+  visibility: visible;
 }
 
 .footer-navigation-wrapper {
-  display: flex;
-  margin-top: 109px;
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, auto) minmax(140px, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-block: clamp(24px, 7vw, 77px) 0;
+}
+.footer-navigation-wrapper .logo-wrapper, .footer-navigation-wrapper nav {
+  margin-right: 0;
+}
+.footer-navigation-wrapper .link-list {
+  width: auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px clamp(24px, 6vw, 64px);
 }
 .footer-navigation-wrapper nav a {
   color: #FFF;
 }
 
+#footerSection .social-links-list {
+  margin-inline: clamp(8px, 4vw, 56px);
+}
+
+#footerSection .social-links-item:not(:last-child) {
+  margin-right: clamp(12px, 4vw, 56px);
+}
+
+@media (max-width: 767px) {
+  .footer-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .footer-secondary-inform-btn {
+    grid-area: 2/1;
+    width: min(130px, 100%);
+  }
+  .footer-navigation-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-secondary-inform-btn, .secondary-text-wrapper {
+    transition: none;
+  }
+}
 .footer__summer-time {
   background-image: url("../img/footer-wallpapers/summer_footer/footer-summer-decor-wallpapers-left.svg"), url("../img/footer-wallpapers/summer_footer/footer-summer-decor-wallpapers-right.svg"), linear-gradient(rgba(0, 16, 56, 0.45), rgba(0, 16, 56, 0.45)), url("../img/footer-wall-min.jpg");
   background-repeat: no-repeat;
@@ -1422,4 +1456,6 @@ h2 span {
   font-weight: 500;
   font-size: 90px;
   line-height: 103px;
-}/*# sourceMappingURL=index.css.map */
+}
+
+/*# sourceMappingURL=index.css.map */

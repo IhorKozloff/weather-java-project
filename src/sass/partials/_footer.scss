@@ -20,33 +20,44 @@
 
     
 .footer-container {
-    flex-direction: column;
-    position: relative;
+    width: min(1171px, calc(100% - 32px));
+    display: grid;
+    grid-template-columns: minmax(0, 834px) minmax(96px, 1fr);
+    align-items: start;
+    gap: clamp(16px, 3vw, 32px);
+    overflow-wrap: anywhere;
 }
+
 .footer-text-wrapper {
-    width: 834px;
+    grid-area: 1 / 1;
 }
+
 .footer-secondary-inform-btn {
-    position: absolute;
-    right: 70;
-    top: 100;
-    width: 180px;
-    height: 54px;
+    grid-area: 1 / 2;
+    justify-self: center;
+    width: min(180px, 100%);
+    min-height: 44px;
+    padding: 0;
     background: none;
     border: none;
-    transition: transform 2s ease;
+    transition: transform 1s ease;
+
     &.rotated {
-        transform: rotateX(180deg) translateY(-130px);
-        transition: transform 1s ease;
-        
+        transform: rotateX(180deg);
+    }
+
+    &:focus-visible {
+        outline: 2px solid $primaryColor;
     }
 }
+
 .secondary-inform-bt-icon {
-    position: absolute;
-    top: 0;
-    left: 0;
+    display: block;
+    width: 100%;
+    height: auto;
     fill: $whiteColor;
 }
+
 .footer-tittle {
     margin-bottom: 40px;
     color: $whiteColor;
@@ -59,37 +70,84 @@
     line-height: 1.22;
     letter-spacing: 0.02em;
     color: $whiteColor;
-    text-indent: 50px;
+    text-indent: clamp(16px, 4vw, 50px);
 
 }
 
 .secondary-text-wrapper {
-    height: 0;
-    overflow: hidden;
-    position: relative;
-    & p {
-        position: absolute;
-        transition: transform 1s ease;
-        transform: translateY(-100%);
-        
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 1s ease, visibility 1s;
+
+    > div {
+        min-height: 0;
+        overflow: hidden;
     }
+
+    .footer-text {
+        padding-top: 27px;
+    }
+
     &.active {
-        height: 200px;
-        margin-top: 27px;
-        & p {
-            transform: translateY(0);
-            transition: transform 1s ease;
-        }
+        grid-template-rows: 1fr;
+        visibility: visible;
     }
 }
 
 .footer-navigation-wrapper {
-    display: flex;
-    margin-top: 109px;
-    & nav a {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) minmax(0, auto) minmax(140px, 1fr);
+    align-items: center;
+    gap: 16px;
+    margin-block: clamp(24px, 7vw, 77px) 0;
+
+    .logo-wrapper, nav {
+        margin-right: 0;
+    }
+
+    .link-list {
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px clamp(24px, 6vw, 64px);
+    }
+
+    nav a {
         color: $whiteColor;
     }
 }
+
+#footerSection .social-links-list {
+    margin-inline: clamp(8px, 4vw, 56px);
+}
+
+#footerSection .social-links-item:not(:last-child) {
+    margin-right: clamp(12px, 4vw, 56px);
+}
+
+@media (max-width: 767px) {
+    .footer-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-secondary-inform-btn {
+        grid-area: 2 / 1;
+        width: min(130px, 100%);
+    }
+
+    .footer-navigation-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-secondary-inform-btn, .secondary-text-wrapper {
+        transition: none;
+    }
+}
+
 .footer__summer-time {
 
     background-image: 
