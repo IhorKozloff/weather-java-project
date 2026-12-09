@@ -90,8 +90,34 @@ h1 {
     &:hover {
         color: #c81313;
     }
+    &:focus-visible {
+        outline: 2px solid $primaryColor;
+        outline-offset: 3px;
+    }
     &:active {
         transform: scale(0.9);
+    }
+}
+
+@media (max-width: 767px) {
+    .main-hero-content {
+        position: relative;
+        padding-bottom: 56px;
+    }
+
+    .hero-weather-panel-wrapper {
+        position: static;
+    }
+
+    .control-bar {
+        inset: auto auto 0 16px;
+        margin-left: 0;
+    }
+
+    .city-changer-btn {
+        width: auto;
+        min-height: 44px;
+        margin-left: 0;
     }
 }
 .current-temperature-wrapper {

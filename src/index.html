@@ -129,19 +129,28 @@
             <div class="hero-weather-panel-wrapper">
 
               <div class="control-bar">
-                  <button type="button" class="city-changer-btn">
+                  <button type="button" class="city-changer-btn" aria-haspopup="dialog" aria-controls="city-search-dialog">
                     Змінити місто?
                   </button>
-                  <div class="city-changer-overlay hidden">
-                    
+                  <dialog class="city-changer-overlay" id="city-search-dialog" aria-labelledby="city-search-title">
                     <form name="weather-form" class="weather-form" novalidate>
-                      <button type="button" class="city-changer-close-btn"></button>
-                      <p class="form-tittle">Введіть назву міста у поле для пошуку</p>
-                      <input type="text" name="city" class="city-name-input" placeholder="Місто - регіон">
-                      <button class="weather-btn" type="submit">Ок</button>
-                      <p class="form-tips">Наприклад: Київ або Kyiv.</p>
+                      <h2 class="form-tittle" id="city-search-title">Знайдіть своє місто</h2>
+                      <button type="button" class="city-changer-close-btn" aria-label="Закрити">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                          <path d="m6 6 12 12M18 6 6 18" />
+                        </svg>
+                      </button>
+                      <label class="city-search-field">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                          <circle cx="10.5" cy="10.5" r="6.5" />
+                          <path d="m16 16 4 4" />
+                        </svg>
+                        <input type="text" name="city" class="city-name-input" placeholder="Місто, регіон" aria-labelledby="city-search-title" aria-describedby="city-search-tip" enterkeyhint="search" autofocus>
+                      </label>
+                      <button class="weather-btn" type="submit">Шукати</button>
+                      <p class="form-tips" id="city-search-tip">Наприклад: Київ або Kyiv.</p>
                     </form>
-                  </div> 
+                  </dialog>
                 
               </div>
               

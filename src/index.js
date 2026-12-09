@@ -52,7 +52,10 @@ refs.weatherFormEl.addEventListener('submit', onSearchFormSubmit);
 refs.cityChangerBtnEl.addEventListener('click', onCityChangerClick);
 refs.footerInformBtn.addEventListener('click', onInformBtnClick);
 refs.cityChangerCloseBtnEl.addEventListener('click', onCityChangerOverlayCloseBtn)
-document.addEventListener("keydown", onCloseOverlayEscBtn);
+refs.cityChangerOverlay.addEventListener('cancel', onCloseOverlayEscBtn);
+refs.cityChangerOverlay.addEventListener('click', event => {
+    if (event.target === refs.cityChangerOverlay) onCityChangerOverlayCloseBtn();
+});
 
 
 

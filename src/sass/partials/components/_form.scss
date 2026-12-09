@@ -1,98 +1,195 @@
+@import '../../utils/constants';
 
 .city-changer-overlay {
+    --city-search-gutter: clamp(16px, 3vw, 24px);
+    --city-search-motion: 240ms;
+
     position: fixed;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    left: 0;
-    background-image: linear-gradient(rgba(0, 16, 56, 0.5), rgba(0, 16, 56, 0.5));
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    z-index: 1000;
-    transition: opacity 500ms ease;
+    inset: var(--city-search-viewport-top, 0px) auto auto var(--city-search-viewport-left, 0px);
+    box-sizing: border-box;
+    width: var(--city-search-viewport-width, 100%);
+    height: var(--city-search-viewport-height, 100%);
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: var(--city-search-gutter);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    background: transparent;
+
+    &[open] {
+        display: flex;
+    }
+
+    &::backdrop {
+        background: rgba(4, 15, 27, 0);
+        transition: background-color var(--city-search-motion) ease;
+    }
+
+    &.is-open::backdrop {
+        background: rgba(4, 15, 27, 0.48);
+    }
+
+    &.is-open .weather-form {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .weather-form {
+    position: relative;
     box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: start;
-    align-items: center;
-    width: 300px;
-    height: 300px;
-    padding: 40px 20px;
-    border-radius: 10px;
-    background-color: rgba(165, 239, 255, 0.95);
+    display: grid;
+    flex: none;
+    gap: 14px;
+    width: min(100%, 400px);
+    margin: auto;
+    padding: clamp(24px, 4vw, 28px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    background: rgba(15, 35, 52, 0.85);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    color: #edf6fd;
+    overflow-wrap: anywhere;
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+    transition: opacity var(--city-search-motion) ease, transform var(--city-search-motion) ease;
+}
+
+.weather-form .form-tittle {
+    margin: 0;
+    padding-inline-end: 28px;
+    font-size: clamp(20px, 2vw, 22px);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: start;
+}
+
+.city-changer-close-btn {
     position: absolute;
-    z-index: 1001;
-    top: 170;
-    left: 1050;
+    inset: 12px 12px auto auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #c5deee;
+    transition: background-color 200ms ease, color 200ms ease;
+
+    &:hover {
+        background: rgba(221, 244, 255, 0.12);
+        color: $whiteColor;
+    }
+}
+
+.city-search-field {
+    position: relative;
+    display: block;
+    min-width: 0;
+
+    svg {
+        position: absolute;
+        inset: 50% auto auto 14px;
+        transform: translateY(-50%);
+        color: #a5c7dd;
+        pointer-events: none;
+    }
+}
+
+.weather-form svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+}
+
+.city-name-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 49px;
+    padding: 10px 14px 10px 44px;
+    border: 1px solid rgba(180, 214, 235, 0.29);
+    border-radius: 11px;
+    background: #0d2234;
+    color: $whiteColor;
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+
+    &::placeholder {
+        color: #9bb1c4;
+        opacity: 1;
+    }
+
+    &:focus {
+        border-color: $primaryColor;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(165, 239, 255, 0.18);
+    }
 }
 
 .weather-btn {
-    height: 36px;
-    position: absolute;
-    top: 111;
-    right: 12;
-    background: $primaryColorDark;
-    border-radius: 10px;
-    padding: 10px 30px;
-    font-size: 17px;
-    line-height: 20px;
-    color: $whiteColor;
-    border: none;
-    transform: scale(0.9);
-    &:active {
-        transform: scale(0.8);
-    }
-}
-.city-name-input {
-    background-color: $whiteColor;
     width: 100%;
-    margin: 20px 0;
-    padding: 13px 0 12px 15px;
-    align-items: center;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 11px;
+    background: $primaryColorDark;
+    color: $whiteColor;
+    font: inherit;
+    font-weight: 600;
+    transition: background-color 200ms ease, transform 200ms ease;
 
-    border-radius: 10px;
-    border: none;
-    outline: none;
-    cursor: pointer;
-    transition: box-shadow 500ms ease;
-    transition: transform 500ms ease;
     &:hover {
-        transform: scale(1.01);
-        box-shadow: 5px 5px 5px rgb(219, 217, 217);
-        transition: box-shadow 500ms ease;
-        transition: transform 500ms ease;
+        background: #087b94;
     }
-    &:focus {
-        cursor: auto;
-    }
-}
-.city-changer-close-btn {
-    width: 20px;
-    height: 20px;
-    border-radius: 10px;
-    background-image: url('../img/close-btn-icon.png');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    border: none;
-    position: absolute;
-    top: 10;
-    right: 10;
-    z-index: 1002;
 
     &:active {
-        transform: scale(0.9);
+        background: #005971;
+        transform: translateY(1px);
     }
- }
-.form-tittle {
-    font-weight: 600;
 }
+
+.weather-form button:focus-visible {
+    outline: 2px solid $primaryColor;
+    outline-offset: 2px;
+}
+
 .form-tips {
-    font-size: small;
-    font-style: italic;
-    opacity: 0.7;
+    color: #a9bfd1;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+@media (min-width: 1024px) {
+    .weather-form {
+        align-self: flex-start;
+        margin: var(--city-search-anchor-top, 0px) 0 0 var(--city-search-anchor-left, auto);
+    }
+}
+
+@media (max-width: 767px) {
+    .city-changer-overlay {
+        --city-search-gutter: clamp(16px, 4vw, 20px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .city-changer-overlay {
+        --city-search-motion: 0ms;
+    }
+
+    .weather-form, .city-changer-close-btn, .city-name-input, .weather-btn {
+        transition: none;
+    }
+
+    .weather-form, .weather-btn:active {
+        transform: none;
+    }
 }

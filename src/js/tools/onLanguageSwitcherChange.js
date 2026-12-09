@@ -18,7 +18,7 @@ const pageTranslations = {
         footerText: 'Сучасні технології дозволяють отримувати інформацію про погоду швидко та зручно. W-Clear поєднує актуальні метеорологічні дані, зрозумілий інтерфейс і зручні інструменти для планування повсякденного життя. Температура, вологість, атмосферний тиск, швидкість вітру та інші погодні показники доступні в одному місці.',
         footerDetails: 'Можливість вибору міста, мови інтерфейсу та сезонного оформлення робить застосунок більш персоналізованим. Ми прагнемо зробити інформацію про погоду доступною, зрозумілою та корисною для кожного користувача, незалежно від його місцезнаходження та пристрою.',
         changeCity: 'Змінити місто?',
-        citySearch: ['Введіть назву міста для пошуку', 'Місто, регіон', 'Шукати', 'Наприклад: Київ або Kyiv.'],
+        citySearch: ['Знайдіть своє місто', 'Місто, регіон', 'Шукати', 'Наприклад: Київ або Kyiv.', 'Закрити'],
         forecastTitle: 'Погода - <span>надихає</span>',
         comingSoon: 'Скоро на сайті',
         forecastSubtitle: 'Найточніший прогноз погоди',
@@ -41,7 +41,7 @@ const pageTranslations = {
         footerText: 'Modern technology makes weather information easier and faster to access. W-Clear combines up-to-date meteorological data, an intuitive interface, and convenient tools for everyday planning. Temperature, humidity, atmospheric pressure, wind speed, and other weather conditions are available in one place.',
         footerDetails: 'Customizable location settings, multiple interface languages, and seasonal themes provide a more personalized experience. Our goal is to make weather information accessible, understandable, and useful for everyone, regardless of their location or the device they use.',
         changeCity: 'Change city?',
-        citySearch: ['Enter a city name to search', 'City, region', 'Search', 'For example: Kyiv.'],
+        citySearch: ['Find your city', 'City, region', 'Search', 'For example: Kyiv.', 'Close'],
         forecastTitle: 'Weather - <span>inspires</span>',
         comingSoon: 'Coming soon',
         forecastSubtitle: 'The most accurate weather forecast',
@@ -64,7 +64,7 @@ const pageTranslations = {
         footerText: 'Moderne Technologien ermöglichen einen schnellen und einfachen Zugang zu Wetterinformationen. W-Clear verbindet aktuelle meteorologische Daten mit einer intuitiven Benutzeroberfläche und praktischen Werkzeugen für die tägliche Planung. Temperatur, Luftfeuchtigkeit, Luftdruck, Windgeschwindigkeit und weitere Wetterdaten stehen an einem Ort zur Verfügung.',
         footerDetails: 'Die Auswahl des Standorts, der Sprache und des saisonalen Designs ermöglicht ein personalisiertes Nutzererlebnis. Unser Ziel ist es, Wetterinformationen für alle Menschen zugänglich, verständlich und nützlich zu machen, unabhängig von ihrem Standort oder dem verwendeten Gerät.',
         changeCity: 'Stadt ändern?',
-        citySearch: ['Gib einen Stadtnamen ein', 'Stadt, Region', 'Suchen', 'Zum Beispiel: Berlin.'],
+        citySearch: ['Finde deine Stadt', 'Stadt, Region', 'Suchen', 'Zum Beispiel: Berlin.', 'Schließen'],
         forecastTitle: 'Wetter <span>inspiriert</span>',
         comingSoon: 'Demnächst verfügbar',
         forecastSubtitle: 'Präzise Wettervorhersage',
@@ -87,7 +87,7 @@ const pageTranslations = {
         footerText: 'Les technologies modernes permettent d\'accéder rapidement et facilement aux informations météorologiques. W-Clear associe des données météorologiques actualisées, une interface intuitive et des outils pratiques pour organiser votre quotidien. La température, l\'humidité, la pression atmosphérique, la vitesse du vent et d\'autres indicateurs sont disponibles au même endroit.',
         footerDetails: 'Le choix de la ville, de la langue et du thème saisonnier offre une expérience personnalisée. Notre objectif est de rendre les informations météorologiques accessibles, compréhensibles et utiles à tous, quel que soit l\'appareil utilisé.',
         changeCity: 'Changer de ville ?',
-        citySearch: ['Saisissez le nom d’une ville', 'Ville, région', 'Rechercher', 'Par exemple : Paris.'],
+        citySearch: ['Trouvez votre ville', 'Ville, région', 'Rechercher', 'Par exemple : Paris.', 'Fermer'],
         forecastTitle: 'La météo <span>inspire</span>',
         comingSoon: 'Bientôt disponible',
         forecastSubtitle: 'Des prévisions météo précises',
@@ -110,7 +110,7 @@ const pageTranslations = {
         footerText: 'Le tecnologie moderne consentono di accedere alle informazioni meteorologiche in modo semplice e veloce. W-Clear combina dati meteorologici aggiornati, un\'interfaccia intuitiva e strumenti pratici per organizzare la vita quotidiana. Temperatura, umidità, pressione atmosferica, velocità del vento e altri indicatori sono disponibili in un unico luogo.',
         footerDetails: 'La possibilità di scegliere la città, la lingua e il tema stagionale offre un\'esperienza personalizzata. Il nostro obiettivo è rendere le informazioni meteorologiche accessibili, comprensibili e utili a tutti, indipendentemente dalla posizione o dal dispositivo utilizzato.',
         changeCity: 'Cambiare città?',
-        citySearch: ['Inserisci il nome di una città', 'Città, regione', 'Cerca', 'Per esempio: Roma.'],
+        citySearch: ['Trova la tua città', 'Città, regione', 'Cerca', 'Per esempio: Roma.', 'Chiudi'],
         forecastTitle: 'Il meteo <span>ispira</span>',
         comingSoon: 'Prossimamente',
         forecastSubtitle: 'Previsioni meteo precise',
@@ -191,11 +191,12 @@ export function LanguageSwitcher() {
         <p>${text.currentWeatherText}</p>
     `;
 
-    const [searchTitle, searchPlaceholder, searchButton, searchTip] = text.citySearch;
+    const [searchTitle, searchPlaceholder, searchButton, searchTip, searchClose] = text.citySearch;
     refs.weatherFormEl.querySelector('.form-tittle').textContent = searchTitle;
     refs.weatherFormEl.elements.city.placeholder = searchPlaceholder;
     refs.weatherFormEl.querySelector('.weather-btn').textContent = searchButton;
     refs.weatherFormEl.querySelector('.form-tips').textContent = searchTip;
+    refs.cityChangerCloseBtnEl.setAttribute('aria-label', searchClose);
 }
 
 export function onLanguageSwitcherChange(language) {
